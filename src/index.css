@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+/* =========================================
+   SHOP CLOUTH - GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+   font-family: Arial, Helvetica, sans-serif;
+
+   color: #29251f;
+   background: #f7f1e7;
+
+   font-synthesis: none;
+   text-rendering: optimizeLegibility;
+   -webkit-font-smoothing: antialiased;
+   -moz-osx-font-smoothing: grayscale;
+
+   --cream: #f7f1e7;
+   --cream-light: #fcfaf6;
+   --cream-dark: #eae1d3;
+
+   --charcoal: #29251f;
+   --charcoal-light: #484139;
+
+   --gold: #b18a58;
+   --gold-dark: #967044;
+
+   --white: #ffffff;
+   --muted: #827a70;
+
+   --border: #e5dbcd;
+
+   --font-heading: Georgia, "Times New Roman", serif;
+   --font-body: Arial, Helvetica, sans-serif;
+
+   --container-width: 1280px;
+   --container-gutter: 5%;
+}
+
+/* =========================================
+   BASE RESET
+========================================= */
+
+@layer base {
+
+   *,
+   *::before,
+   *::after {
+      box-sizing: border-box;
+   }
+
+   html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+   }
+
+   body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+
+      background: var(--cream-light);
+      color: var(--charcoal);
+
+      font-family: var(--font-body);
+      overflow-x: hidden;
+   }
+
+   button,
+   input,
+   textarea,
+   select {
+      font: inherit;
+   }
+
+   button {
+      cursor: pointer;
+   }
+
+   a {
+      color: inherit;
+      text-decoration: none;
+   }
+
+   img {
+      display: block;
+      max-width: 100%;
+   }
+
+   h1,
+   h2,
+   h3,
+   h4,
+   h5,
+   h6 {
+      font-family: var(--font-heading);
+      font-weight: 500;
+      line-height: 1.15;
+   }
+
+   p {
+      line-height: 1.7;
+   }
+
+   ::selection {
+      background: var(--gold);
+      color: white;
+   }
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+   width: 7px;
+   height: 7px;
+}
+
+::-webkit-scrollbar-track {
+   background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+   background: var(--gold);
+   border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+   background: var(--gold-dark);
+}
+
+/* =========================================
+   COMMON CONTAINER
+========================================= */
+
+.container {
+   width: min(var(--container-width),
+         calc(100% - (var(--container-gutter) * 2)));
+
+   margin-left: auto;
+   margin-right: auto;
+}
+
+.section-padding {
+   padding-top: 90px;
+   padding-bottom: 90px;
+}
+
+/* =========================================
+   PREMIUM BUTTONS
+========================================= */
+
+.btn-primary {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 10px;
+
+   padding: 14px 28px;
+
+   background: var(--charcoal);
+   color: var(--white);
+
+   border: 1px solid var(--charcoal);
+
+   font-size: 13px;
+   font-weight: 600;
+   letter-spacing: 0.5px;
+
+   transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      transform 0.3s ease;
+}
+
+.btn-primary:hover {
+   background: var(--gold);
+   border-color: var(--gold);
+   transform: translateY(-2px);
+}
+
+.btn-outline {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 10px;
+
+   padding: 14px 28px;
+
+   color: var(--charcoal);
+   background: transparent;
+
+   border: 1px solid var(--charcoal);
+
+   font-size: 13px;
+   font-weight: 600;
+
+   transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+   background: var(--charcoal);
+   color: var(--white);
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-subtitle {
+   display: block;
+
+   color: var(--gold-dark);
+
+   font-size: 11px;
+   font-weight: 600;
+
+   letter-spacing: 3px;
+   text-transform: uppercase;
+}
+
+.section-title {
+   font-family: var(--font-heading);
+   font-size: clamp(32px, 4vw, 52px);
+   font-weight: 500;
+
+   color: var(--charcoal);
+   line-height: 1.15;
+}
+
+/* =========================================
+   FORM CONTROLS
+========================================= */
+
+input,
+textarea,
+select {
+   color: var(--charcoal);
+}
+
+input::placeholder,
+textarea::placeholder {
+   color: #a39a8e;
+   opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+   outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+   outline: 2px solid var(--gold);
+   outline-offset: 3px;
+}
+
+/* =========================================
+   LANGUAGE SUPPORT
+========================================= */
+
+.lang-hindi {
+   font-family: "Noto Sans Devanagari", Arial, sans-serif;
+}
+
+.lang-english {
+   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+.fade-in {
+   animation: fadeIn 0.7s ease both;
+}
+
+@keyframes fadeIn {
+   from {
+      opacity: 0;
+      transform: translateY(18px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+   :root {
+      --container-gutter: 4%;
+   }
+
+   .section-padding {
+      padding-top: 70px;
+      padding-bottom: 70px;
+   }
+}
+
+@media (max-width: 768px) {
+   :root {
+      --container-gutter: 5%;
+   }
+
+   .section-padding {
+      padding-top: 55px;
+      padding-bottom: 55px;
+   }
+
+   .btn-primary,
+   .btn-outline {
+      padding: 12px 20px;
+   }
+
+   .section-title {
+      font-size: clamp(30px, 7vw, 40px);
+   }
+}
+
+@media (max-width: 480px) {
+   .section-padding {
+      padding-top: 45px;
+      padding-bottom: 45px;
+   }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+   *,
+   *::before,
+   *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+   }
+}
